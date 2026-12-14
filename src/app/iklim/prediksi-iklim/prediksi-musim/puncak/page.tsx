@@ -85,6 +85,47 @@ export default function PuncakMusimPage() {
           </p>
         </div>
 
+        {/* Filter Controls */}
+        <div className="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row gap-4 items-end relative z-20">
+          <div className="flex-1 w-full space-y-1.5 relative z-40">
+            <label className="text-xs font-bold uppercase tracking-wide text-slate-500">Periode Prediksi Puncak Musim</label>
+            <CustomSelect
+              value={selectedForecast?.id?.toString() || ""}
+              onChange={(val) => {
+                const found = forecasts.find(f => f.id.toString() === val);
+                if (found) setSelectedForecast(found);
+              }}
+              disabled={isLoading || forecasts.length === 0}
+              options={isLoading
+                ? [{ value: "", label: "Memuat data..." }]
+                : forecasts.length === 0
+                  ? [{ value: "", label: "Belum Ada Data Peta Puncak Musim" }]
+                  : forecasts.map(f => ({ value: f.id.toString(), label: f.label || `Puncak Musim Periode ${f.month}/${f.year}` }))}
+            />
+          </div>
+
+          {!isLoading && forecasts.length === 0 && (
+            <div className="flex items-center gap-2 text-amber-600 bg-amber-50 px-4 py-2 rounded-xl border border-amber-200 text-xs font-semibold shrink-0">
+              <span className="material-symbols-outlined text-[16px]">info</span>
+              Data belum tersedia.
+            </div>
+          )}
+        </div>
+
+        {/* Map Container */}
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex-1 min-h-[600px] flex flex-col relative z-10">
+          <div className="px-5 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+            <h2 className="font-bold text-slate-800 flex items-center gap-2">
+              <span className="material-symbols-outlined text-primary">map</span>
+              {selectedForecast ? selectedForecast.label : "Peta Zona Musim Jawa Timur - Puncak Musim"}
+            </h2>
+          </div>
+
+          <div className="flex-1 relative bg-slate-100 min-h-[600px] p-4">
+            <SeasonMap forecast={selectedForecast} categoryLabel="Puncak Musim" />
+          </div>
+        </div>
+
         {/* Legenda Statis Puncak Musim */}
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
           <h3 className="font-bold text-sm text-slate-700 flex items-center gap-2 mb-4">
@@ -126,47 +167,6 @@ export default function PuncakMusimPage() {
                 ))}
               </tbody>
             </table>
-          </div>
-        </div>
-
-        {/* Filter Controls */}
-        <div className="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row gap-4 items-end relative z-20">
-          <div className="flex-1 w-full space-y-1.5 relative z-40">
-            <label className="text-xs font-bold uppercase tracking-wide text-slate-500">Periode Prediksi Puncak Musim</label>
-            <CustomSelect
-              value={selectedForecast?.id?.toString() || ""}
-              onChange={(val) => {
-                const found = forecasts.find(f => f.id.toString() === val);
-                if (found) setSelectedForecast(found);
-              }}
-              disabled={isLoading || forecasts.length === 0}
-              options={isLoading
-                ? [{ value: "", label: "Memuat data..." }]
-                : forecasts.length === 0
-                  ? [{ value: "", label: "Belum Ada Data Peta Puncak Musim" }]
-                  : forecasts.map(f => ({ value: f.id.toString(), label: f.label || `Puncak Musim Periode ${f.month}/${f.year}` }))}
-            />
-          </div>
-
-          {!isLoading && forecasts.length === 0 && (
-            <div className="flex items-center gap-2 text-amber-600 bg-amber-50 px-4 py-2 rounded-xl border border-amber-200 text-xs font-semibold shrink-0">
-              <span className="material-symbols-outlined text-[16px]">info</span>
-              Data belum tersedia.
-            </div>
-          )}
-        </div>
-
-        {/* Map Container */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex-1 min-h-[600px] flex flex-col relative z-10">
-          <div className="px-5 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
-            <h2 className="font-bold text-slate-800 flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary">map</span>
-              {selectedForecast ? selectedForecast.label : "Peta Zona Musim Jawa Timur - Puncak Musim"}
-            </h2>
-          </div>
-
-          <div className="flex-1 relative bg-slate-100 min-h-[600px] p-4">
-            <SeasonMap forecast={selectedForecast} categoryLabel="Puncak Musim" />
           </div>
         </div>
       </main>

@@ -40,7 +40,7 @@ export const navLinks: NavItem[] = [
             ]
           },
           {
-            label: "Prediksi Bulanan",
+            label: "Prediksi Bulanan & Dasarian",
             href: "/iklim/prediksi-iklim/prediksi-bulanan",
             subLinks: [
               { href: "/prakiraan-curah-hujan", label: "Prediksi Curah Hujan" },
@@ -56,7 +56,7 @@ export const navLinks: NavItem[] = [
         subLinks: [
           { href: "/iklim/analisis-iklim/kondisi-atmosfer", label: "Kondisi Atmosfer" },
           { href: "/hari-tanpa-hujan", label: "Hari Tanpa Hujan (HTH)" },
-          { href: "/iklim/analisis-iklim/hujan-bulanan", label: "Analisis Hujan Bulanan" },
+          { href: "/iklim/analisis-iklim/hujan-bulanan", label: "Analisis Hujan Bulanan & Dasarian" },
         ]
       }
     ]

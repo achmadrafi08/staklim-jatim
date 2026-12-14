@@ -9,7 +9,6 @@ const CATEGORY_OPTIONS = [
   { value: "dasarian", label: "Prakiraan Curah Hujan Dasarian" },
   { value: "bulanan_1", label: "Prakiraan Curah Hujan 1 Bulan ke Depan" },
   { value: "bulanan_3", label: "Prakiraan Curah Hujan 3 Bulan ke Depan" },
-  { value: "bulanan_6", label: "Prakiraan Curah Hujan 6 Bulan ke Depan" },
 ];
 
 export function RainfallTab() {
@@ -41,8 +40,8 @@ export function RainfallTab() {
   const [isUploadingRainfall, setIsUploadingRainfall] = useState(false);
 
   useEffect(() => {
-    // Hanya tampilkan kategori prakiraan curah hujan, bukan awal musim
-    load("category=in.(dasarian,bulanan_1,bulanan_3,bulanan_6)&order=year.desc,month.desc,created_at.desc");
+    // Hanya tampilkan kategori prakiraan curah hujan peta interaktif
+    load("category=in.(dasarian,bulanan_1,bulanan_3)&order=year.desc,month.desc,created_at.desc");
   }, [load]);
 
   const getCategoryLabel = (catVal: string) => {
@@ -127,7 +126,10 @@ export function RainfallTab() {
           </div>
           <div className="mb-4 p-3 rounded-xl bg-blue-50 border border-blue-200 flex items-start gap-2">
             <span className="material-symbols-outlined text-blue-600 text-[18px] shrink-0 mt-0.5">info</span>
-            <p className="text-xs text-blue-800 font-medium">Halaman ini khusus untuk upload peta <strong>Prakiraan Curah Hujan</strong> (Dasarian, 1 Bulan, 3 Bulan, 6 Bulan). Untuk upload <strong>Prediksi Awal Musim</strong>, gunakan menu &quot;Prediksi Awal Musim&quot; di sidebar.</p>
+            <div className="text-xs text-blue-800 font-medium space-y-1">
+              <p>Halaman ini untuk upload peta SHP/GeoJSON <strong>Prakiraan Curah Hujan</strong> (Dasarian, 1 Bulan, 3 Bulan).</p>
+              <p className="text-[11px] text-blue-600">Catatan: Untuk <strong>Prakiraan 6 Bulan ke Depan</strong> menggunakan format foto/infografis, upload melalui menu <strong>Publikasi Iklim &rarr; Prediksi Hujan 6 Bulan</strong>.</p>
+            </div>
           </div>
           <form onSubmit={handleAddRainfall} className="flex flex-col gap-4 flex-1">
             <div className="pt-2">

@@ -32,9 +32,15 @@ interface SeasonMapProps {
 function MapController({ bounds }: { bounds: L.LatLngBoundsExpression | null }) {
   const map = useMap();
   useEffect(() => {
-    if (bounds) {
-      map.fitBounds(bounds, { padding: [20, 20], maxZoom: 12 });
-      map.setMaxBounds(L.latLngBounds([-9.5, 110.5], [-5.5, 116.5]));
+    if (!bounds || !map) return;
+    try {
+      const b = bounds instanceof L.LatLngBounds ? bounds : L.latLngBounds(bounds as any);
+      if (b && b.isValid && b.isValid()) {
+        map.fitBounds(b, { padding: [20, 20], maxZoom: 12, animate: false });
+        map.setMaxBounds(L.latLngBounds([-9.5, 110.5], [-5.5, 116.5]));
+      }
+    } catch (e) {
+      console.warn("Map bounds error:", e);
     }
   }, [bounds, map]);
   return null;
@@ -420,6 +426,7 @@ export function SeasonMap({ forecast, categoryLabel }: SeasonMapProps) {
           {/* Layer Boundary Kabupaten */}
           {showKab && kabBoundary && (
             <GeoJSON
+              key={`kab-boundary-${kabBoundary.features?.length || 0}`}
               data={kabBoundary}
               style={{
                 color: "#1e293b",
@@ -430,11 +437,15 @@ export function SeasonMap({ forecast, categoryLabel }: SeasonMapProps) {
               onEachFeature={(feature, layer) => {
                 const name = feature.properties?.KABUPATEN || feature.properties?.kabupaten || feature.properties?.WADMKK || "";
                 if (name) {
-                  layer.bindTooltip(name, {
-                    permanent: true,
-                    direction: "center",
-                    className: "kabupaten-label"
-                  });
+                  try {
+                    layer.bindTooltip(name, {
+                      permanent: true,
+                      direction: "center",
+                      className: "kabupaten-label"
+                    });
+                  } catch (err) {
+                    console.warn("Tooltip bind error:", err);
+                  }
                 }
               }}
             />
@@ -443,6 +454,7 @@ export function SeasonMap({ forecast, categoryLabel }: SeasonMapProps) {
           {/* Layer Boundary Kecamatan */}
           {showKec && kecBoundary && (
             <GeoJSON
+              key={`kec-boundary-${kecBoundary.features?.length || 0}`}
               data={kecBoundary}
               style={{
                 color: "#64748b",
@@ -456,7 +468,7 @@ export function SeasonMap({ forecast, categoryLabel }: SeasonMapProps) {
           {/* Layer Utama Data Prediksi Musim */}
           {showData && geoData && (
             <GeoJSON
-              key={forecast?.id || "empty-geojson"}
+              key={`season-data-${forecast?.id || "empty"}-${geoData?.features?.length || 0}`}
               data={geoData}
               style={styleGeoJSON}
               onEachFeature={onEachFeature}

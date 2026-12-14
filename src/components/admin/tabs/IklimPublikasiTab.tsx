@@ -20,6 +20,7 @@ interface IklimPublikasi {
 }
 
 const CATEGORIES = [
+  { value: "iklim_hujan_6_bulan", label: "Prakiraan Curah Hujan 6 Bulan (Format Foto)" },
   { value: "iklim_peringatan_dini", label: "Peringatan Dini Cuaca dan Iklim" },
   { value: "iklim_awal_musim", label: "Prediksi Awal Musim" },
   { value: "iklim_perbandingan_musim", label: "Prediksi Perbandingan Musim" },
@@ -28,9 +29,8 @@ const CATEGORIES = [
   { value: "iklim_puncak_musim", label: "Prediksi Puncak Musim" },
   { value: "iklim_curah_hujan_musim", label: "Prediksi Curah Hujan Musim" },
   { value: "iklim_sifat_hujan", label: "Prediksi Sifat Hujan" },
-  { value: "iklim_hujan_6_bulan", label: "Prediksi Hujan 6 Bulan" },
   { value: "iklim_kondisi_atmosfer", label: "Kondisi Atmosfer" },
-  { value: "iklim_analisis_hujan_bulanan", label: "Analisis Hujan Bulanan" }
+  { value: "iklim_analisis_hujan_bulanan", label: "Analisis Hujan Bulanan & Dasarian" }
 ];
 
 export function IklimPublikasiTab() {

@@ -86,32 +86,6 @@ export default function SifatMusimPage() {
           </p>
         </div>
 
-        {/* Legenda Statis Sifat Musim */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <h3 className="font-bold text-sm text-slate-700 flex items-center gap-2 mb-4">
-            <span className="material-symbols-outlined text-amber-500 text-[20px]">palette</span>
-            Keterangan Kategori Sifat Musim
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {SIFAT_LEGEND.map((item, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-3 p-3 rounded-xl border"
-                style={{ borderColor: `${item.color}30`, backgroundColor: `${item.color}08` }}
-              >
-                <div
-                  className="w-6 h-6 rounded-lg shrink-0 border border-black/10"
-                  style={{ backgroundColor: item.color }}
-                />
-                <div>
-                  <p className="font-bold text-sm" style={{ color: item.color }}>{item.label}</p>
-                  <p className="text-[11px] text-slate-500">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Filter Controls */}
         <div className="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row gap-4 items-end relative z-20">
           <div className="flex-1 w-full space-y-1.5 relative z-40">
@@ -156,6 +130,32 @@ export default function SifatMusimPage() {
 
           <div className="flex-1 relative bg-slate-100 min-h-[600px] p-4">
             <SeasonMap forecast={selectedForecast} categoryLabel="Sifat Musim" />
+          </div>
+        </div>
+
+        {/* Legenda Statis Sifat Musim */}
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 className="font-bold text-sm text-slate-700 flex items-center gap-2 mb-4">
+            <span className="material-symbols-outlined text-amber-500 text-[20px]">palette</span>
+            Keterangan Kategori Sifat Musim
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {SIFAT_LEGEND.map((item, idx) => (
+              <div
+                key={idx}
+                className="flex items-center gap-3 p-3 rounded-xl border"
+                style={{ borderColor: `${item.color}30`, backgroundColor: `${item.color}08` }}
+              >
+                <div
+                  className="w-6 h-6 rounded-lg shrink-0 border border-black/10"
+                  style={{ backgroundColor: item.color }}
+                />
+                <div>
+                  <p className="font-bold text-sm" style={{ color: item.color }}>{item.label}</p>
+                  <p className="text-[11px] text-slate-500">{item.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 

@@ -35,9 +35,11 @@ function AdminDashboardContent() {
   const activeTab = searchParams.get("tab") || "stations";
   const { user, loading: authLoading, logout, refreshUser } = useAuth();
   
-  // Create developer account on first load
+  // Create developer account on first load (development only)
   useEffect(() => {
-    fetch("/api/auth/seed").catch(console.error);
+    if (process.env.NODE_ENV !== "production") {
+      fetch("/api/auth/seed").catch(console.error);
+    }
   }, []);
 
   const setActiveTab = (tab: string) => {

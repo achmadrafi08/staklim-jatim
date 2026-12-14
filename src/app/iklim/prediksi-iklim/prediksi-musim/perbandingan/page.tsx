@@ -133,6 +133,19 @@ export default function PerbandinganMusimPage() {
           )}
         </div>
 
+        {/* Map Container */}
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex-1 min-h-[600px] flex flex-col relative z-10">
+          <div className="px-5 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+            <h2 className="font-bold text-slate-800 flex items-center gap-2">
+              <span className="material-symbols-outlined text-primary">map</span>
+              {selectedForecast ? selectedForecast.label : "Peta Zona Musim Jawa Timur - Perbandingan Musim"}
+            </h2>
+          </div>
+          <div className="flex-1 relative bg-slate-100 min-h-[600px] p-4">
+            <SeasonMap forecast={selectedForecast} categoryLabel={`Perbandingan ${currentMusimLabel}`} />
+          </div>
+        </div>
+
         {/* Legenda Dinamis */}
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
           <h3 className="font-bold text-sm text-slate-700 flex items-center gap-2 mb-4">
@@ -166,19 +179,6 @@ export default function PerbandinganMusimPage() {
           <p className="text-[11px] text-slate-400 mt-3">
             * Nilai negatif = Maju (lebih awal dari normal), nilai positif = Mundur (lebih lambat dari normal). Nilai di luar ±3 dianggap sama dengan ±3 Dasarian.
           </p>
-        </div>
-
-        {/* Map Container */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex-1 min-h-[600px] flex flex-col relative z-10">
-          <div className="px-5 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
-            <h2 className="font-bold text-slate-800 flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary">map</span>
-              {selectedForecast ? selectedForecast.label : "Peta Zona Musim Jawa Timur - Perbandingan Musim"}
-            </h2>
-          </div>
-          <div className="flex-1 relative bg-slate-100 min-h-[600px] p-4">
-            <SeasonMap forecast={selectedForecast} categoryLabel={`Perbandingan ${currentMusimLabel}`} />
-          </div>
         </div>
       </main>
 

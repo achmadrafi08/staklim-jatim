@@ -3,6 +3,10 @@ import { supabaseFetch, supabaseInsert } from "@/lib/supabase";
 import bcrypt from "bcryptjs";
 
 export async function GET(req: Request) {
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json({ error: "Endpoint seed dinonaktifkan di mode produksi." }, { status: 403 });
+  }
+
   try {
     const users = await supabaseFetch("admin_users", `username=eq.Develop`);
     

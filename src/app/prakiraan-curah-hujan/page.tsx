@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useState, useEffect } from "react";
 import { supabaseFetch } from "@/lib/supabase";
 import { CustomSelect } from "@/components/ui/CustomSelect";
+import { ClimatePublicationViewer } from "@/components/climate/ClimatePublicationViewer";
 
 // Import peta tanpa SSR karena Leaflet menggunakan window
 const RainfallMap = dynamic(
@@ -25,7 +26,7 @@ export default function PrakiraanCurahHujanPage() {
     { id: "dasarian", label: "Prakiraan Dasarian" },
     { id: "bulanan_1", label: "Prakiraan 1 Bulan ke Depan" },
     { id: "bulanan_3", label: "Prakiraan 3 Bulan ke Depan" },
-    { id: "bulanan_6", label: "Prakiraan 6 Bulan ke Depan" },
+    { id: "bulanan_6", label: "Prakiraan 6 Bulan ke Depan (Format Foto & Dokumen)" },
   ]);
   
   const [activeCategory, setActiveCategory] = useState("dasarian");
@@ -33,8 +34,13 @@ export default function PrakiraanCurahHujanPage() {
   const [selectedForecast, setSelectedForecast] = useState<ForecastOption | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Fetch metadata dari database
+  // Fetch metadata dari database jika kategori adalah peta interaktif
   useEffect(() => {
+    if (activeCategory === "bulanan_6") {
+      setIsLoading(false);
+      return;
+    }
+
     const fetchForecasts = async () => {
       setIsLoading(true);
       try {
@@ -63,17 +69,17 @@ export default function PrakiraanCurahHujanPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
-<main className="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 py-6 md:py-10 flex flex-col gap-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 py-6 md:py-10 flex flex-col gap-6">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2 text-primary font-bold">
             <span className="material-symbols-outlined">rainy</span>
             <span className="uppercase tracking-widest text-sm">Informasi Iklim</span>
           </div>
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Peta Prakiraan Curah Hujan
+            Prakiraan Curah Hujan
           </h1>
           <p className="text-slate-600 max-w-3xl leading-relaxed">
-            Peta interaktif prakiraan curah hujan wilayah Jawa Timur. Menampilkan prediksi intensitas hujan mulai dari skala dasarian (10 hari) hingga prospek 6 bulan ke depan.
+            Informasi prakiraan curah hujan wilayah Jawa Timur. Menampilkan prediksi intensitas hujan mulai dari skala dasarian (10 hari), 1 dan 3 bulan ke depan, hingga prospek 6 bulan ke depan.
           </p>
         </div>
 
@@ -88,39 +94,50 @@ export default function PrakiraanCurahHujanPage() {
             />
           </div>
           
-          <div className="flex-1 w-full space-y-1.5 relative z-40">
-            <label className="text-xs font-bold uppercase tracking-wide text-slate-500">Periode</label>
-            <CustomSelect
-              value={selectedForecast?.id?.toString() || ""}
-              onChange={(val) => {
-                const found = forecasts.find(f => f.id.toString() === val);
-                if (found) setSelectedForecast(found);
-              }}
-              disabled={isLoading || forecasts.length === 0}
-              options={isLoading 
-                ? [{ value: "", label: "Memuat data..." }] 
-                : forecasts.length === 0 
-                  ? [{ value: "", label: "Data tidak tersedia" }] 
-                  : forecasts.map(f => ({ value: f.id.toString(), label: f.label }))}
+          {activeCategory !== "bulanan_6" && (
+            <div className="flex-1 w-full space-y-1.5 relative z-40">
+              <label className="text-xs font-bold uppercase tracking-wide text-slate-500">Periode</label>
+              <CustomSelect
+                value={selectedForecast?.id?.toString() || ""}
+                onChange={(val) => {
+                  const found = forecasts.find(f => f.id.toString() === val);
+                  if (found) setSelectedForecast(found);
+                }}
+                disabled={isLoading || forecasts.length === 0}
+                options={isLoading 
+                  ? [{ value: "", label: "Memuat data..." }] 
+                  : forecasts.length === 0 
+                    ? [{ value: "", label: "Data tidak tersedia" }] 
+                    : forecasts.map(f => ({ value: f.id.toString(), label: f.label }))}
+              />
+            </div>
+          )}
+        </div>
+
+        {/* Content Viewer: Foto Infografis untuk 6 Bulan, Peta Interaktif untuk Dasarian & 1-3 Bulan */}
+        {activeCategory === "bulanan_6" ? (
+          <div className="w-full">
+            <ClimatePublicationViewer 
+              tableName="iklim_hujan_6_bulan" 
+              title="Prakiraan Curah Hujan 6 Bulan ke Depan" 
+              description="Infografis dan buletin resmi prakiraan akumulasi curah hujan untuk rentang prospek 6 bulan ke depan di wilayah Jawa Timur."
             />
           </div>
-        </div>
-
-        {/* Map Container */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex-1 min-h-[600px] flex flex-col relative z-10">
-          <div className="px-5 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
-            <h2 className="font-bold text-slate-800 flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary">map</span>
-              {selectedForecast ? selectedForecast.label : "Peta Jawa Timur"}
-            </h2>
+        ) : (
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex-1 min-h-[600px] flex flex-col relative z-10">
+            <div className="px-5 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+              <h2 className="font-bold text-slate-800 flex items-center gap-2">
+                <span className="material-symbols-outlined text-primary">map</span>
+                {selectedForecast ? selectedForecast.label : "Peta Jawa Timur"}
+              </h2>
+            </div>
+            
+            <div className="flex-1 relative bg-slate-100 min-h-[600px]">
+              <RainfallMap forecast={selectedForecast} />
+            </div>
           </div>
-          
-          <div className="flex-1 relative bg-slate-100 min-h-[600px]">
-            <RainfallMap forecast={selectedForecast} />
-          </div>
-        </div>
+        )}
       </main>
-
-</div>
+    </div>
   );
 }
